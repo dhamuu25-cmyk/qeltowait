@@ -1003,7 +1003,8 @@ app.get('*path', (req, res) => {
     if (req.path.startsWith('/api')) {
       return res.status(404).json({ error: 'API route not found' });
     }
-    res.sendFile(indexPath);
+    const spaIndex = path.join(process.cwd(), '..', 'dist', 'index.html');
+    res.sendFile(spaIndex);
   } catch (err) {
     console.error(`[SPA ERROR]`, err);
     res.status(500).send("SPA Error");
