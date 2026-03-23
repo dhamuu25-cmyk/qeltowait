@@ -1,8 +1,9 @@
 import { io } from 'socket.io-client';
 
-const API_URL = '/api';
+const BACKEND_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = `${BACKEND_URL}/api`;
 
-export const socket = io();
+export const socket = io(BACKEND_URL || undefined);
 
 // Generic Fetch Wrapper
 const fetchAPI = async (endpoint: string, options: RequestInit = {}) => {

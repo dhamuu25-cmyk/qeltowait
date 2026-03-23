@@ -1,8 +1,9 @@
 services:
   - type: web
-    name: qeltowait
-    runtime: node
-    region: singapore  # Closest to India
+    name: qeltowait-backend
+    env: node
+    rootDir: server
+    region: singapore
     plan: free
     buildCommand: npm install && npm run build
     startCommand: npm start
