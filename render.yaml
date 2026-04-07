@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: qelto-lyne
+    runtime: node
+    region: singapore   # closest to India — change to oregon/frankfurt as needed
+    plan: free
+    rootDir: .
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        sync: false       # set manually in Render dashboard
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MASTER_ADMIN_USER
+        sync: false
+      - key: MASTER_ADMIN_PASS
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false       # set to https://your-app.onrender.com

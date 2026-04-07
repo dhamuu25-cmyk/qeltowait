@@ -1,0 +1,30 @@
+{
+  "name": "Qelto Lyne",
+  "short_name": "Qelto",
+  "description": "Premium queue management for experience centers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book a Slot",
+      "url": "/book",
+      "description": "Find and join a queue"
+    },
+    {
+      "name": "Track Booking",
+      "url": "/track",
+      "description": "Track your queue position"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Profile {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  password   String?
+  full_name  String?
+  role       String?
+  company_id String?
+  company    Company? @relation(fields: [company_id], references: [id])
+
+  @@index([company_id])
+}
+
+model Company {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  owner_name  String?
+  owner_phone String?
+  owner_email String?
+  status      String    @default("pending") // pending, approved, rejected
+  owner_id    String
+  branches    Branch[]
+  profiles    Profile[]
+  supportTickets SupportTicket[]
+
+  @@index([status])
+}
+
+model Branch {
+  id              String    @id @default(uuid())
+  company_id      String
+  name            String
+  slug            String    @unique
+  address         String?
+  active_staff    Int       @default(1)
+  is_open         Boolean   @default(true)
+  whatsapp_number String?
+  status          String    @default("approved") // pending, approved, rejected
+  manager_name    String?
+  manager_phone   String?
+  manager_email   String?
+  last_token            Int       @default(0)
+  open_time             String?
+  close_time            String?
+  service_duration_mins Int       @default(20)
+  bookings              Booking[]
+  company         Company   @relation(fields: [company_id], references: [id])
+
+  @@index([company_id])
+  @@index([status])
+}
+
+model Booking {
+  id             String    @id @default(uuid())
+  branch_id      String
+  customer_name  String
+  customer_phone String
+  type           String
+  status         String    @default("waiting")
+  started_at     DateTime?
+  scheduled_at   DateTime?
+  token_number   Int
+  booking_ref    String
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+  branch         Branch    @relation(fields: [branch_id], references: [id])
+
+  @@index([branch_id])
+  @@index([status])
+  @@index([created_at])
+  @@index([scheduled_at])
+  @@index([branch_id, created_at])
+  @@index([branch_id, scheduled_at])
+}
+
+model SystemConfig {
+  id               Int      @id @default(1)
+  maintenance_mode Boolean  @default(false)
+  global_banner    String?
+  banner_type      String   @default("info") // info, warning, alert
+  updated_at       DateTime @updatedAt
+}
+
+model SupportTicket {
+  id         String   @id @default(uuid())
+  company_id String
+  subject    String
+  message    String
+  status     String   @default("open") // open, resolved, closed
+  created_at DateTime @default(now())
+  company    Company  @relation(fields: [company_id], references: [id])
+
+  @@index([company_id])
+}

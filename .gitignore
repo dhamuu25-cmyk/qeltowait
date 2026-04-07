@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build output
+dist/
+server/dist/
+
+# Environment (NEVER commit this)
+server/.env
+.env
+
+# Database
+server/prisma/dev.db
+server/prisma/*.db-journal
+
+# Misc
+.DS_Store
+*.log
+server/7.5.0
